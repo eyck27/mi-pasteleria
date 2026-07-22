@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Sabor | Pastelería & Repostería Artesanal</title>
+  
+  <!-- Fuentes Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Iconos FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       VARIABLES Y ESTILOS GENERALES
+       ========================================== */
+    :root {
+      --bg-dark: #0d0b0c;
+      --bg-card: #181214;
+      --bg-card-hover: #221a1d;
+      --gold-primary: #e2b063;
+      --gold-secondary: #f3d599;
+      --pink-accent: #d81b60;
+      --text-light: #f5f0f2;
+      --text-muted: #a89f9f;
+      --green-wsp: #25d366;
+      --green-wsp-hover: #1eb956;
+      --border-dark: #2a2024;
+      --radius-lg: 20px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================
+       BARRA DE NAVEGACIÓN FIJA
+       ========================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(13, 11, 12, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 176, 99, 0.15);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .brand-logo i {
+      color: var(--gold-primary);
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-primary);
+    }
+
+    .wsp-header-btn {
+      background-color: var(--green-wsp);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+    }
+
+    .wsp-header-btn:hover {
+      background-color: var(--green-wsp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================
+       HERO PRINCIPAL (ESTILO OSCURO / ELEGANTE)
+       ========================================== */
+    .hero {
+      padding: 150px 5% 80px;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .tagline {
+      display: inline-block;
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      color: var(--gold-primary);
+      display: block;
+    }
+
+    .hero-description {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d81b60 0%, #b01248 100%);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(216, 27, 96, 0.4);
+    }
+
+    .btn-outline-wsp {
+      border: 1px solid rgba(226, 176, 99, 0.4);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-light);
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-wsp:hover {
+      border-color: var(--gold-primary);
+      background: rgba(226, 176, 99, 0.1);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 25px;
+    }
+
+    .stat-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold-primary);
+    }
+
+    .stat-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(226, 176, 99, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .info-badges {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-pill i {
+      color: var(--gold-primary);
+    }
+
+    /* ==========================================
+       SECCIONES Y TARJETAS
+       ========================================== */
+    .section {
+      padding: 90px 5%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(226, 176, 99, 0.4);
+    }
+
+    .about-card i {
+      font-size: 2.2rem;
+      color: var(--gold-primary);
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================
+       CATÁLOGO CON FILTROS
+       ========================================== */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 45px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      color: var(--text-muted);
+      padding: 10px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gold-primary);
+      color: #0f0b0c;
+      border-color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(226, 176, 99, 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold-secondary);
+      font-weight: 700;
+    }
+
+    /* ==========================================
+       SECCIÓN CONTACTO Y WHATSAPP
+       ========================================== */
+    .contact-container {
+      background: linear-gradient(135deg, rgba(24, 18, 20, 0.9) 0%, rgba(35, 23, 27, 0.9) 100%);
+      border: 1px solid rgba(226, 176, 99, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-details h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact-item i {
+      width: 45px;
+      height: 45px;
+      background: rgba(226, 176, 99, 0.1);
+      border: 1px solid rgba(226, 176, 99, 0.3);
+      color: var(--gold-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-wsp-box {
+      background: rgba(37, 211, 102, 0.05);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .contact-wsp-box i {
+      font-size: 3.5rem;
+      color: var(--green-wsp);
+      margin-bottom: 16px;
+    }
+
+    .btn-wsp-large {
+      background-color: var(--green-wsp);
+      color: white;
+      width: 100%;
+      padding: 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+      margin-top: 20px;
+    }
+
+    .btn-wsp-large:hover {
+      background-color: var(--green-wsp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================
+       MODAL POPUP
+       ========================================== */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid rgba(226, 176, 99, 0.3);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 90%;
+      padding: 30px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+
+    .modal-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold-primary);
+      margin: 10px 0 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-dark);
+      text-align: center;
+      padding: 30px 5%;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Adaptabilidad Móvil */
+    @media (max-width: 850px) {
+      .hero-grid, .contact-container { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN FIJA -->
+  <nav class="navbar">
+    <a href="#inicio" class="brand-logo">
+      <i class="fa-solid fa-cake-candles"></i>
+      <span>Dulce Sabor</span>
+    </a>
+    
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <a href="https://wa.me/51901500827?text=Hola,%20quisiera%20mas%20informacion" target="_blank" class="wsp-header-btn">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="tagline">— Repostería Artesanal —</span>
+        <h1 class="hero-title">
+          Dulce <span>Sabor</span>
+        </h1>
+        <p class="hero-description">
+          Más de 30 especialidades horneadas diariamente con insumos seleccionados, en el corazón de Huamanga.
+        </p>
+        
+        <div class="hero-cta">
+          <a href="#menu" class="btn-primary">
+            Ver Menú <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="https://wa.me/51987654321?text=Hola,%20quisiera%20hacer%20un%20pedido" target="_blank" class="btn-outline-wsp">
+            <i class="fa-brands fa-whatsapp"></i> Escríbenos
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>30+</h3>
+            <p>Especialidades</p>
+          </div>
+          <div class="stat-item">
+            <h3>4</h3>
+            <p>Categorías</p>
+          </div>
+          <div class="stat-item">
+            <h3>6</h3>
+            <p>Días a la Semana</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=800&auto=format&fit=crop" alt="Pie de Limón Artesanal" class="hero-img">
+      </div>
+    </div>
+
+    <div class="info-badges">
+      <div class="badge-pill">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Ayacucho – Huamanga</span>
+      </div>
+      <div class="badge-pill">
+        <i class="fa-regular fa-clock"></i>
+        <span>Mar-Dom: 10:00 AM – 8:00 PM</span>
+      </div>
+      <div class="badge-pill">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Pedidos para Llevar y Eventos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN NOSOTROS / ESPECIALIDADES -->
+  <section id="nosotros" class="section">
+    <div class="section-header">
+      <h2>Especialidades Artesanales</h2>
+      <p>Cada postre es elaborado con ingredientes de alta calidad y un horneado diario para garantizar su frescura.</p>
+    </div>
+
+    <div class="about-cards" id="especialidades">
+      <div class="about-card">
+        <i class="fa-solid fa-wheat-awn"></i>
+        <h3>Insumos Premium</h3>
+        <p>Utilizamos mantequilla pura, frutas seleccionadas y cacao de la mejor calidad.</p>
+      </div>
+      <div class="about-card">
+        <i class="fa-solid fa-heart"></i>
+        <h3>Horneado Diario</h3>
+        <p>Preparamos lotes frescos todos los días para darte la mejor textura y sabor.</p>
+      </div>
+      <div class="about-card">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>Atención Inmediata</h3>
+        <p>Realiza tu pedido fácil y rápido con respuesta directa a través de nuestro WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN MENÚ CON FILTROS -->
+  <section id="menu" class="section">
+    <div class="section-header">
+      <h2>Nuestra Carta</h2>
+      <p>Selecciona una categoría para explorar nuestros postres disponibles.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCategory('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCategory('pays', this)">Pays</button>
+      <button class="filter-btn" onclick="filterCategory('tortas', this)">Tortas</button>
+      <button class="filter-btn" onclick="filterCategory('kekes', this)">Kekes</button>
+      <button class="filter-btn" onclick="filterCategory('bocaditos', this)">Bocaditos</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </section>
+
+  <!-- SECCIÓN CONTACTO Y WHATSAPP -->
+  <section id="contacto" class="section">
+    <div class="contact-container">
+      <div class="contact-details">
+        <h3>¿Tienes una ocasión especial?</h3>
+        <p>Atendemos pedidos personalizados para cumpleaños, reuniones y eventos familiares.</p>
+        
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <strong>Ubicación</strong>
+            <p style="color: var(--text-muted); font-size:0.9rem;">Huamanga, Ayacucho - Perú</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <strong>Horario de Atención</strong>
+            <p style="color: var(--text-muted); font-size:0.9rem;">Martes a Domingo de 10:00 am a 8:00 pm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-wsp-box">
+        <i class="fa-brands fa-whatsapp"></i>
+        <h4>Contacto Directo</h4>
+        <p>Escríbenos para consultar la disponibilidad del día o coordinar un pedido.</p>
+        <a href="https://wa.me/51987654321?text=Hola%20Dulce%20Sabor,%20quisiera%20hacer%20un%20pedido" target="_blank" class="btn-wsp-large">
+          <i class="fa-brands fa-whatsapp"></i> Chatear por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Dulce Sabor - Pastelería Artesanal. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- MODAL DE DETALLE DE PRODUCTO -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <img src="" alt="" id="modalImg" class="modal-img">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px;"></p>
+      <div id="modalPrice" class="modal-price"></div>
+      <a id="modalWspLink" href="#" target="_blank" class="btn-wsp-large">
+        <i class="fa-brands fa-whatsapp"></i> Pedir este producto
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ----------------------------------------------------
+    // COLOCA AQUÍ TU NÚMERO REAL DE WHATSAPP (CON CÓDIGO DE PAÍS)
+    // Ej: "51987654321" para Perú
+    // ----------------------------------------------------
+    const WHATSAPP_NUMBER = "51901500827";
+
+    const productos = [
+      {
+        id: 1,
+        nombre: "Pay de Limón Artesanal",
+        categoria: "pays",
+        precio: "S/ 35.00",
+        descripcion: "Base crocante de galleta con crema suave de limón natural y merengue suizo dorado.",
+        imagen: "https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=600&auto=format&fit=crop"
+      },
+      {
+        id: 2,
+        nombre: "Torta Húmeda de Chocolate",
+        categoria: "tortas",
+        precio: "S/ 60.00",
+        descripcion: "Bizcocho súper húmedo de cacao con relleno y cobertura de fudge de la casa.",
+        imagen: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop"
+      },
+      {
+        id: 3,
+        nombre: "Keke de Naranja y Arándanos",
+        categoria: "kekes",
+        precio: "S/ 25.00",
+        descripcion: "Esponjoso keke natural preparado con jugo fresco de naranja y arándanos enteros.",
+        imagen: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?q=80&w=600&auto=format&fit=crop"
+      },
+      {
+        id: 4,
+        nombre: "Ciento de Alfajorcitos",
+        categoria: "bocaditos",
+        precio: "S/ 45.00",
+        descripcion: "Suaves bocaditos de maicena que se deshacen en la boca, rellenos de manjarblanco.",
+        imagen: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=600&auto=format&fit=crop"
+      }
+    ];
+
+    const catalogGrid = document.getElementById('catalogGrid');
+
+    function renderProducts(items) {
+      catalogGrid.innerHTML = items.map(p => `
+        <div class="product-card" onclick="openModal(${p.id})">
+          <img src="${p.imagen}" alt="${p.nombre}">
+          <div class="product-info">
+            <span class="product-tag">${p.categoria}</span>
+            <h3 class="product-title">${p.nombre}</h3>
+            <div class="product-price">${p.precio}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      if (cat === 'todos') {
+        renderProducts(productos);
+      } else {
+        renderProducts(productos.filter(p => p.categoria === cat));
+      }
+    }
+
+    function openModal(id) {
+      const prod = productos.find(p => p.id === id);
+      if(!prod) return;
+
+      document.getElementById('modalImg').src = prod.imagen;
+      document.getElementById('modalTitle').textContent = prod.nombre;
+      document.getElementById('modalDesc').textContent = prod.descripcion;
+      document.getElementById('modalPrice').textContent = prod.precio;
+
+      const mensaje = `Hola Dulce Sabor, me interesa ordenar: *${prod.nombre}* (${prod.precio})`;
+      document.getElementById('modalWspLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('active');
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('productModal');
+      if (event.target === modal) closeModal();
+    }
+
+    // Carga inicial de productos
+    renderProducts(productos);
+  </script>
+</body>
+</html>
